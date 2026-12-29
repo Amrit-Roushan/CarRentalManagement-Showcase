@@ -166,16 +166,6 @@ The Tkinter desktop application is being developed with two separate workspaces:
 
 The desktop API integration and workspace separation are planned development work; they should not be interpreted as already completed functionality.
 
-### Aiven — retired from the active architecture
-
-Aiven is **not part of the current production architecture**. The Flask application has been migrated to Supabase PostgreSQL. No active Aiven database connection or Aiven credentials are required by the current application.
-
-Historical Aiven exports or backup files may exist in older archives. They are retained only as historical records and are not the current production database or the selected source of the completed migration.
-
-The completed migration used the owner's local MySQL `car_rental_db` as the selected source and Supabase PostgreSQL as the production target.
-
-The owner's local MySQL database is retained separately for the planned Private Workspace. It is not the Flask production database.
-
 ---
 
 ## Deployment and configuration
