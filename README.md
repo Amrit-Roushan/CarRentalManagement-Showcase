@@ -2,12 +2,12 @@
 
 <div align="center">
 
-**A Flask + MySQL platform for managing the vehicle-rental journey — from browsing and booking to returns, billing, and administration.**
+**A Flask + PostgreSQL platform for managing the vehicle-rental journey — from browsing and booking to returns, billing, and administration.**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Application-16a34a?style=for-the-badge&logo=render&logoColor=white)](https://carrentalmanagementwebpage.onrender.com/)
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Backend-Flask-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
-[![Database](https://img.shields.io/badge/Database-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Database](https://img.shields.io/badge/Database-Supabase%20PostgreSQL-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
 
 </div>
 
@@ -113,19 +113,21 @@ A look at the customer-facing pages and administration interface.
 | Layer | Technologies |
 |---|---|
 | Backend | Python, Flask |
-| Database | MySQL, MySQL Connector/Python |
+| Production database | Supabase PostgreSQL 17 |
+| PostgreSQL driver | Psycopg 3 with connection pooling |
 | Frontend | HTML5, CSS3, JavaScript |
 | Authentication | Flask sessions, Werkzeug password hashing |
 | Reports | openpyxl, ReportLab |
 | Production server | Gunicorn |
 | Hosting | Render |
+| Image storage | Supabase Storage (`car-images` bucket) |
 | Configuration | Environment variables, python-dotenv |
 
 ---
 
 ## Application structure
 
-The web application is organized around Flask blueprints and a shared database layer.
+The web application is organized around Flask blueprints and a shared PostgreSQL database layer.
 
 | Module | Responsibility |
 |---|---|
@@ -137,15 +139,44 @@ The web application is organized around Flask blueprints and a shared database l
 | Billing | Bills, due tracking, and invoices |
 | Administration | Employees, attendance, payroll, messages, and return requests |
 | Reports | Operational reports and PDF/Excel exports |
-| Database | MySQL connections, pooling, and database operations |
+| Database | Psycopg connection pool and PostgreSQL operations |
 
 ---
 
-## Database
+## Database architecture
 
-The application uses **MySQL** as its relational database. The backend works with records for vehicles, customers, rentals, bills, employees, and related operational workflows.
+### Production database — Supabase PostgreSQL
 
-The web application reads its database configuration from environment variables rather than requiring credentials to be placed in source files.
+The Flask web application uses **Supabase PostgreSQL 17** as its production database.
+
+- Supabase project: `car-rental-db`
+- Region: South Asia (Mumbai)
+- Database engine: PostgreSQL 17
+- Flask database driver: Psycopg 3 with connection pooling
+- Production hosting: Render
+
+The website's production data is stored in Supabase PostgreSQL. Database connection strings and credentials are supplied through server-side environment variables. They are not stored in this public showcase repository.
+
+### Desktop application integration — planned
+
+The Tkinter desktop application is being developed with two separate workspaces:
+
+1. **Production Workspace:** Desktop clients will communicate with the Flask backend through an authenticated HTTPS REST API. This will allow authorized employees and the website to work with shared Supabase production data.
+2. **Private Workspace:** The owner's desktop application will retain a separate, owner-only local MySQL database for private records. Employee builds will exclude this workspace.
+
+The desktop API integration and workspace separation are planned development work; they should not be interpreted as already completed functionality.
+
+### Aiven — retired from the active architecture
+
+Aiven is **not part of the current production architecture**. The Flask application has been migrated to Supabase PostgreSQL. No active Aiven database connection or Aiven credentials are required by the current application.
+
+Historical Aiven exports or backup files may exist in older archives. They are retained only as historical records and are not the current production database or the selected source of the completed migration.
+
+The completed migration used the owner's local MySQL `car_rental_db` as the selected source and Supabase PostgreSQL as the production target.
+
+The owner's local MySQL database is retained separately for the planned Private Workspace. It is not the Flask production database.
+
+---
 
 ## Deployment and configuration
 
@@ -153,18 +184,17 @@ The hosted application uses **Gunicorn** as its WSGI server and is deployed on *
 
 `/health`
 
-The application configuration supports these environment variables:
+The Flask backend reads configuration from server-side environment variables:
 
 | Variable | Purpose |
 |---|---|
 | `SECRET_KEY` | Flask session and application secret |
-| `DB_HOST` | MySQL server host |
-| `DB_USER` | MySQL username |
-| `DB_PASSWORD` | MySQL password |
-| `DB_NAME` | Database name |
-| `DB_PORT` | MySQL port (defaults to `3306`) |
+| `DATABASE_URL` | Supabase PostgreSQL connection URI |
+| `SUPABASE_URL` | Supabase project URL for server-side Storage integration |
+| `SUPABASE_STORAGE_BUCKET` | Storage bucket name (currently `car-images`) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Optional server-side Storage credential; secret and never exposed to clients |
 
-**Deployment note:** Set a strong, unique `SECRET_KEY` and valid database credentials in the hosting provider's environment settings. Do not commit real secrets or production credentials.
+**Security note:** Set secrets in the hosting provider's environment settings. Never commit real credentials, database URLs, Supabase secret keys, or private certificates.
 
 ---
 
