@@ -168,6 +168,8 @@ The desktop API integration and workspace separation are planned development wor
 
 ### Aiven — retired from the active architecture
 
+**Current status (December 29, 2026):** Aiven has been retired from the active application architecture. Supabase PostgreSQL is the production database. Local MySQL is retained only for the owner's planned Private Workspace.
+
 Aiven is **not part of the current production architecture**. The Flask application has been migrated to Supabase PostgreSQL. No active Aiven database connection or Aiven credentials are required by the current application.
 
 Historical Aiven exports or backup files may exist in older archives. They are retained only as historical records and are not the current production database or the selected source of the completed migration.
