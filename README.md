@@ -19,7 +19,7 @@ The **Car Rental Management System (CRMS)** is a web application designed to bri
 
 Customers can explore vehicles, make bookings, review their rental information, and submit return requests. Administrators can manage the fleet, customers, rentals, billing, employees, attendance, and operational reports.
 
-This repository is the **public project showcase**. The application implementation is maintained separately in a private repository.
+This repository is the **public project showcase**. The application implementation is maintained separately.
 
 ## Live application
 
@@ -116,7 +116,7 @@ A look at the customer-facing pages and administration interface.
 | Production database | Supabase PostgreSQL 17 |
 | PostgreSQL driver | Psycopg 3 with connection pooling |
 | Frontend | HTML5, CSS3, JavaScript |
-| Authentication | Flask sessions, Werkzeug password hashing |
+| Authentication | Flask sessions, Werkzeug password hashing, versioned JWT API |
 | Reports | openpyxl, ReportLab |
 | Production server | Gunicorn |
 | Hosting | Render |
@@ -140,6 +140,7 @@ The web application is organized around Flask blueprints and a shared PostgreSQL
 | Administration | Employees, attendance, payroll, messages, and return requests |
 | Reports | Operational reports and PDF/Excel exports |
 | Database | Psycopg connection pool and PostgreSQL operations |
+| REST API v1 | Token-authenticated JSON endpoints for authorized clients |
 
 ---
 
@@ -157,15 +158,6 @@ The Flask web application uses **Supabase PostgreSQL 17** as its production data
 
 The website's production data is stored in Supabase PostgreSQL. Database connection strings and credentials are supplied through server-side environment variables. They are not stored in this public showcase repository.
 
-### Desktop application integration — planned
-
-The Tkinter desktop application is being developed with two separate workspaces:
-
-1. **Production Workspace:** Desktop clients will communicate with the Flask backend through an authenticated HTTPS REST API. This will allow authorized employees and the website to work with shared Supabase production data.
-2. **Private Workspace:** The owner's desktop application will retain a separate, owner-only local MySQL database for private records. Employee builds will exclude this workspace.
-
-The desktop API integration and workspace separation are planned development work; they should not be interpreted as already completed functionality.
-
 ---
 
 ## Deployment and configuration
@@ -179,22 +171,27 @@ The Flask backend reads configuration from server-side environment variables:
 | Variable | Purpose |
 |---|---|
 | `SECRET_KEY` | Flask session and application secret |
+| `API_JWT_SECRET` | Signing secret for the versioned REST API |
 | `DATABASE_URL` | Supabase PostgreSQL connection URI |
+| `RATELIMIT_STORAGE_URI` | Redis storage URI for production rate limiting |
 | `SUPABASE_URL` | Supabase project URL for server-side Storage integration |
 | `SUPABASE_STORAGE_BUCKET` | Storage bucket name (currently `car-images`) |
-| `SUPABASE_SERVICE_ROLE_KEY` | Optional server-side Storage credential; secret and never exposed to clients |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side Storage credential, if required by the configured Storage operations |
 
 **Security note:** Set secrets in the hosting provider's environment settings. Never commit real credentials, database URLs, Supabase secret keys, or private certificates.
 
 ---
 
-## Repository contents
+## Related repositories
 
-This public repository is intended to present the project and its interface screenshots. It does not contain the private application's complete backend, templates, or deployment secrets.
+This repository is intended to present the web project and its interface screenshots. It does not contain the complete private application implementation or deployment secrets.
 
-- **Public showcase:** [CarRentalManagement-Showcase](https://github.com/Amrit-Roushan/CarRentalManagement-Showcase)
-- **Application source:** [CarRentalManagementWebpage](https://github.com/Amrit-Roushan/CarRentalManagementWebpage) (private repository)
-- **Live application:** [carrentalmanagementwebpage.onrender.com](https://carrentalmanagementwebpage.onrender.com/)
+- **Web application showcase:** [CarRentalManagementWebpage-Showcase](https://github.com/Amrit-Roushan/CarRentalManagementWebpage-Showcase)
+- **Web application source:** [CarRentalManagementWebpage](https://github.com/Amrit-Roushan/CarRentalManagementWebpage)
+- **Desktop application showcase:** [CarRentalManagementApplication-Showcase](https://github.com/Amrit-Roushan/CarRentalManagementApplication-Showcase)
+- **Live web application:** [carrentalmanagementwebpage.onrender.com](https://carrentalmanagementwebpage.onrender.com/)
+
+The desktop application is maintained as a separate project; its repository and release documentation are independent of this web application showcase.
 
 ---
 
