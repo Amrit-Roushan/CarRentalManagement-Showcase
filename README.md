@@ -186,8 +186,6 @@ The Flask backend reads configuration from server-side environment variables:
 
 This repository is intended to present the web project and its interface screenshots. It does not contain the complete private application implementation or deployment secrets.
 
-- **Web application showcase:** [CarRentalManagementWebpage-Showcase](https://github.com/Amrit-Roushan/CarRentalManagementWebpage-Showcase)
-- **Web application source:** [CarRentalManagementWebpage](https://github.com/Amrit-Roushan/CarRentalManagementWebpage)
 - **Desktop application showcase:** [CarRentalManagementApplication-Showcase](https://github.com/Amrit-Roushan/CarRentalManagementApplication-Showcase)
 - **Live web application:** [carrentalmanagementwebpage.onrender.com](https://carrentalmanagementwebpage.onrender.com/)
 
